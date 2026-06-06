@@ -13,8 +13,6 @@ _Full end-to-end supply chain analysis measuring delivery delays, profitability 
 - <a href="#data-cleaning--preparation">Data Cleaning & Preparation</a>
 - <a href="#exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</a>
 - <a href="#research-questions--key-findings">Research Questions & Key Findings</a>
-- <a href="#dashboard">Dashboard</a>
-- <a href="#how-to-run-this-project">How to Run This Project</a>
 - <a href="#final-recommendations">Final Recommendations</a>
 
 ---
@@ -111,14 +109,14 @@ supply-chain-analysis/
 - Majority of orders are profitable — but delayed orders skew heavily toward loss
 - Loss-making orders concentrate in high-delay shipping modes and regions
 
-![Profitability Distribution](images/01_profitability_distribution.png)
+<img width="438" height="410" alt="01_profitability_distribution" src="https://github.com/user-attachments/assets/a701eb23-c4fb-4f78-a47b-496b48313517" />
 
 **Delay Distribution & Profit Impact:**
 - Orders arrive 1–4 days late on average when delayed
 - Average order profit drops as delay days increase — the relationship between delay and profit erosion is consistent across all regions
 - 90th percentile delay: 3+ days late
 
-![Delay Distribution & Profit Analysis](images/02_delay_distribution_profit_analysis.png)
+<img width="1590" height="590" alt="02_delay_distribution_profit_analysis" src="https://github.com/user-attachments/assets/b383a099-2655-478c-8f44-3bafdc69a4da" />
 
 ---
 
@@ -159,7 +157,7 @@ categories = ['Order Region', 'Customer Segment', 'Shipping Mode',
 **Answers:** Which regions, shipping modes, and segments have the worst delivery performance?  
 → Standard Class is the highest-delay shipping mode. Central Africa and Western Europe show above-average delay rates by region. Consumer segment orders are delayed at a higher absolute volume than Corporate or Home Office.
 
-![Bottleneck by Category](images/03_bottleneck_by_category.png)
+<img width="1611" height="711" alt="03_bottleneck_by_category" src="https://github.com/user-attachments/assets/25ae4482-c133-48d0-9b1a-7944a7de6736" />
 
 ---
 
@@ -177,7 +175,7 @@ def top_drivers_for_region(region):
 **Answers:** For Central Africa — the highest-delay region — what combination of shipping mode, department, and order type explains the delays?  
 → Standard Class orders in the Apparel and Footwear departments account for the majority of late deliveries. Debit-type orders show higher delay rates than credit or transfer orders within the same region.
 
-![Root Cause by Region](images/04_root_cause_by_region.png)
+<img width="766" height="448" alt="04_root_cause_by_region" src="https://github.com/user-attachments/assets/ad10f79d-ca03-44c2-b39a-f03818ee4513" />
 
 ---
 
@@ -192,7 +190,7 @@ delay_by_hour  = df.groupby('order_hour')['Is_Delayed'].mean().reset_index()
 **Answers:** Do certain periods drive more delays?  
 → Delay rates are relatively stable across months, with modest peaks in specific quarters. Mid-week orders (Tuesday–Thursday) show marginally higher delay rates than weekend orders. Hour-of-day shows limited variance, suggesting delay is driven by operational factors rather than order timing.
 
-![Time-Based Delay Trends](images/05_time_based_delay_trends.png)
+<img width="1789" height="590" alt="05_time_based_delay_trends" src="https://github.com/user-attachments/assets/f5202067-156f-4e74-8f19-1a4c03d70dfb" />
 
 ---
 
@@ -216,40 +214,6 @@ rf_model.fit(X_train_bal, y_train_bal)
 
 **Answers:** Can the model flag high-risk orders before they ship so operations can intervene?  
 → Yes. The Random Forest classifier trained on SMOTE-balanced data achieves strong recall on the delayed class — meaning most genuinely late orders are flagged. Shipping Mode and Days for Shipment (Scheduled) are the top predictive features. SMOTE was applied to correct the class imbalance in the training set before fitting.
-
-![ML Model Performance](images/06_ml_model_performance.png)
-
----
-
-<h2><a class="anchor" id="dashboard"></a>Dashboard</h2>
-
-The final dashboard consolidates delivery KPIs, delay distribution, bottleneck heatmap, regional root cause, time trends, and model performance in a single view.
-
-![Final Dashboard](images/07_final_dashboard.png)
-
----
-
-<h2><a class="anchor" id="how-to-run-this-project"></a>How to Run This Project</h2>
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/supply-chain-analysis.git
-```
-
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-3. Place the dataset in the `data/` folder:
-```
-data/DataCoSupplyChainDataset.csv
-```
-
-4. Open and run the notebook:
-```bash
-jupyter notebook notebooks/supply_chain_analysis.ipynb
-```
 
 ---
 
