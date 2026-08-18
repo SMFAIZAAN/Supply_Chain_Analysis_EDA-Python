@@ -235,4 +235,4 @@ rf_model.fit(X_train_bal, y_train_bal)
 - **Target Central Africa and Apparel/Footwear** for carrier SLA review first — they contribute disproportionately to total delay volume
 - **Set a delay alert threshold** at 2 days — average profit per order turns negative beyond this point
 - **Integrate the Random Forest model** into the order management system as a pre-shipment risk score; route flagged orders to expedited handling
-- **Re-run root cause analysis quarterly** — delay drivers shift with carrier performance and seasonal demand, so static rules will decay
+- **Re-run root cause analysis quarterly** — delay drivers shift with carrier performance and seasonal demand, so static rules will decay.
